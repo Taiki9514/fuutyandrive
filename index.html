@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鋸南ドライブしおり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* layout idea: a grey sketchbook page; white sticker-like cards with thick hand-drawn outlines; the mascot appears once per section */
+  --bg: #e6e6e4;
+  --paper: #fdfdfb;
+  --ink: #1a1a19;
+  --muted: #66665f;
+  --spark: #fff0b3;
+  --tear: #bcd6f0;
+  --tear-ink: #2b5f8f;
+  --danger: #a8322a;
+  --outline: 2.5px solid var(--ink);
+  --font-display: "Yusei Magic", "Hiragino Maru Gothic ProN", "Zen Maru Gothic", sans-serif;
+  --font-body: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
+  --r1: 22px 18px 24px 16px / 18px 24px 16px 22px;
+  --r2: 16px 20px 14px 22px / 20px 14px 22px 16px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.75; font-size: 15px; -webkit-text-size-adjust: 100%; }
+a { color: var(--tear-ink); }
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--tear-ink); outline-offset: 2px; }
+img { max-width: 100%; height: auto; }
+.wrap { max-width: 560px; margin: 0 auto; padding: 0 16px 56px; }
+
+/* sparkle decoration (four-point star, same look as the character's) */
+.spark { position: absolute; width: 34px; height: 34px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M20 3 C22 14 26 18 37 20 C26 22 22 26 20 37 C18 26 14 22 3 20 C14 18 18 14 20 3Z' fill='%23fff0b3' stroke='%231a1a19' stroke-width='2.4' stroke-linejoin='round'/></svg>") center/contain no-repeat; pointer-events: none; }
+
+/* cover */
+.cover { position: fixed; inset: 0; z-index: 50; background: var(--bg); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; border: 0; width: 100%; cursor: pointer; transition: transform .8s cubic-bezier(.7,0,.2,1); overflow: hidden; }
+.cover.open { transform: translateY(-100%); }
+.cover .mascot { width: 168px; height: auto; position: relative; }
+.cover .kicker { letter-spacing: .28em; font-size: 12px; color: var(--muted); font-weight: 700; }
+.cover .ttl { font-family: var(--font-display); font-size: 36px; line-height: 1.35; text-wrap: balance; display: block; }
+.cover .meta { font-size: 14px; color: var(--muted); }
+.cover .cdlabel { font-size: 13px; font-weight: 700; margin-top: 6px; }
+.cover .tap { margin-top: 10px; letter-spacing: .3em; font-size: 14px; font-weight: 700; border: var(--outline); background: var(--paper); padding: 10px 24px; border-radius: 999px; animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.cd { display: flex; gap: 8px; justify-content: center; }
+.cdbox { min-width: 62px; padding: 8px 6px; border: var(--outline); border-radius: var(--r2); background: var(--spark); text-align: center; color: var(--ink); }
+.cdbox b { display: block; font-family: var(--font-display); font-size: 26px; font-variant-numeric: tabular-nums; line-height: 1.2; font-weight: 400; }
+.cdbox small { font-size: 10px; letter-spacing: .15em; font-weight: 700; }
+
+/* hero */
+.hero { padding: 26px 0 8px; position: relative; }
+.hero .banner { display: block; width: min(100%, 300px); margin: 0 auto 6px; }
+.hero .kicker { font-size: 12px; letter-spacing: .28em; color: var(--muted); font-weight: 700; text-align: center; }
+.hero h1 { font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1.35; margin: 2px 0 14px; text-wrap: balance; text-align: center; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 14px; margin: 0; background: var(--paper); border: var(--outline); border-radius: var(--r1); padding: 12px 16px; }
+.facts dt { color: var(--muted); font-weight: 700; }
+.facts dd { margin: 0; }
+.countdown { margin: 16px 0 0; background: var(--paper); border: var(--outline); border-radius: var(--r1); padding: 14px 12px 16px; position: relative; }
+.countdown .cdlabel { text-align: center; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.chip { text-decoration: none; font-size: 13px; font-weight: 700; padding: 7px 14px; border-radius: 999px; background: var(--paper); border: var(--outline); color: var(--ink); }
+.chip.hot { background: var(--spark); }
+h2.sec { font-family: var(--font-display); font-weight: 400; font-size: 24px; margin: 28px 0 4px; }
+
+/* tabs */
+.tabs { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 10px 0 8px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: 0 0 auto; border: var(--outline); background: var(--paper); padding: 7px 15px; border-radius: 999px; cursor: pointer; font-weight: 700; white-space: nowrap; }
+.tab[aria-selected="true"] { background: var(--spark); }
+.panel[hidden] { display: none; }
+.panelhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 6px; }
+.panelhead img { width: 92px; flex: none; }
+.panelhead.wide img { width: 120px; }
+.panel h3 { font-family: var(--font-display); font-weight: 400; font-size: 22px; margin: 18px 0 8px; }
+.panelhead h3 { margin: 0; }
+.panel h4.grp { font-size: 14px; margin: 18px 0 6px; color: var(--muted); letter-spacing: .08em; }
+
+/* timeline */
+.tl { list-style: none; margin: 14px 0 0; padding: 0; position: relative; }
+.tl::before { content: ""; position: absolute; left: 62px; top: 8px; bottom: 8px; width: 0; border-left: 3px dotted var(--ink); }
+.stop { display: grid; grid-template-columns: 52px 22px 1fr; gap: 0 6px; margin-bottom: 14px; position: relative; }
+.stop .time { text-align: right; font-family: var(--font-display); font-variant-numeric: tabular-nums; padding-top: 12px; font-size: 16px; line-height: 1.3; }
+.stop .time small { display: block; font-family: var(--font-body); color: var(--muted); font-size: 11px; }
+.stop .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: var(--outline); margin: 17px 0 0 4px; position: relative; z-index: 1; box-shadow: 0 0 0 4px var(--bg); }
+.stop.sun .dot { background: var(--spark); }
+.stop.move .dot { width: 10px; height: 10px; margin: 19px 0 0 6px; background: var(--ink); }
+.card { background: var(--paper); border: var(--outline); border-radius: var(--r1); padding: 12px 14px; min-width: 0; }
+.card h4 { margin: 0; font-size: 16px; line-height: 1.5; }
+.card .sub { color: var(--muted); font-size: 13px; margin: 0; }
+.stop.move .card { background: transparent; border-style: dashed; }
+details { margin-top: 8px; }
+summary { cursor: pointer; color: var(--tear-ink); font-size: 13px; font-weight: 700; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "9  "; display: inline-block; transition: transform .2s; }
+details[open] summary::before { transform: rotate(-90deg); }
+.card ul { margin: 8px 0 0; padding-left: 1.2em; font-size: 14px; }
+.card li { margin: 2px 0; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.btn { display: inline-block; text-decoration: none; font-size: 13px; font-weight: 700; padding: 5px 13px; border-radius: 999px; border: 2px solid var(--ink); color: var(--ink); background: var(--tear); cursor: pointer; }
+.btn.solid { background: var(--spark); }
+.btn.red { background: var(--paper); border-color: var(--danger); color: var(--danger); }
+.btn.red.solid { background: var(--danger); color: #fff; }
+.tel { font-size: 13px; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+
+/* checklists */
+.check { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.check label { display: flex; gap: 12px; align-items: flex-start; background: var(--paper); border: var(--outline); border-radius: var(--r2); padding: 10px 14px; cursor: pointer; }
+.check input { width: 22px; height: 22px; margin-top: 1px; accent-color: var(--ink); flex: none; }
+.check input:checked + span { color: var(--muted); text-decoration: line-through; }
+.progress { font-size: 13px; color: var(--muted); margin: 6px 0 10px; font-weight: 700; }
+.linkbtn { border: var(--outline); background: var(--paper); padding: 7px 15px; border-radius: 999px; cursor: pointer; margin-top: 12px; font-size: 13px; font-weight: 700; }
+
+/* tables */
+.tablewrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--paper); border: var(--outline); border-radius: var(--r2); overflow: hidden; font-size: 14px; }
+.table td, .table th { padding: 9px 12px; border-bottom: 1.5px solid var(--ink); text-align: left; vertical-align: top; }
+.table th { width: 30%; color: var(--muted); font-weight: 700; white-space: nowrap; }
+.table tr:last-child td, .table tr:last-child th { border-bottom: 0; }
+.table.cost td { vertical-align: middle; }
+.table input[type="number"] { width: 92px; text-align: right; padding: 6px 8px; border: 2px solid var(--ink); border-radius: 10px; background: var(--bg); font-variant-numeric: tabular-nums; }
+.table input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--ink); }
+.table tr.paid label { color: var(--muted); text-decoration: line-through; }
+.sum { margin-top: 12px; background: var(--spark); border: var(--outline); border-radius: var(--r1); padding: 14px 16px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 700; }
+.sum b { font-family: var(--font-display); font-weight: 400; font-size: 24px; font-variant-numeric: tabular-nums; }
+
+.notice { background: var(--spark); border: var(--outline); border-radius: var(--r1); padding: 12px 14px; margin: 12px 0; font-size: 14px; }
+.notice b { font-weight: 700; }
+.plain { background: var(--paper); border: var(--outline); border-radius: var(--r1); padding: 12px 14px; margin: 10px 0; font-size: 14px; }
+.foot { margin-top: 14px; font-size: 12px; color: var(--muted); }
+
+/* notes with badge */
+.note-item { display: grid; grid-template-columns: 36px 1fr; gap: 12px; background: var(--paper); border: var(--outline); border-radius: var(--r1); padding: 12px 14px; margin: 10px 0; font-size: 14px; }
+.badge { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; font-weight: 700; font-size: 13px; }
+.badge.warn { background: var(--spark); color: var(--ink); border: var(--outline); }
+.note-item b { display: block; }
+
+/* map */
+.mapbox { background: var(--paper); border: var(--outline); border-radius: var(--r1); padding: 8px; }
+.mapbox svg { width: 100%; height: auto; display: block; }
+.m-sea { fill: var(--tear); opacity: .55; }
+.m-coast { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+.m-route { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-dasharray: 2 6; stroke-linecap: round; }
+.m-dot { fill: var(--paper); stroke: var(--ink); stroke-width: 2.2; }
+.m-dot.sun { fill: var(--spark); }
+.m-dot.base { fill: var(--ink); }
+.m-num { fill: var(--ink); font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.m-dot.base + .m-num { fill: #fff; }
+.m-lbl { fill: var(--ink); font-size: 12px; font-weight: 700; font-family: var(--font-body); }
+.m-sub { fill: var(--muted); font-size: 11px; font-family: var(--font-body); }
+.m-lbl, .m-sub { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+
+select { background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; padding: 5px 10px; }
+.field { display: grid; grid-template-columns: 90px 1fr; gap: 6px 10px; align-items: center; margin: 8px 0; font-size: 14px; }
+.field .k { color: var(--muted); font-weight: 700; }
+.addr { background: var(--spark); border: 2px solid var(--ink); border-radius: 12px; padding: 10px 12px; font-weight: 700; margin-top: 8px; }
+
+.endcard { display: flex; align-items: center; gap: 14px; margin-top: 32px; }
+.endcard img { width: 120px; flex: none; }
+.endcard p { margin: 0; font-family: var(--font-display); font-size: 17px; line-height: 1.6; }
+@media (prefers-reduced-motion: reduce) { .cover { transition: none; } .cover .tap { animation: none; } }
+</style>
+</head>
+<body>
+
+<button class="cover" id="cover" type="button" aria-label="しおりを開く">
+  <span class="spark" style="top:9%;left:12%" aria-hidden="true"></span><span class="spark" style="bottom:14%;right:10%;width:46px;height:46px" aria-hidden="true"></span>
+  <img class="mascot" src="img/sparkle.png" alt="">
+  <span class="kicker">TRAVEL GUIDE ・ 旅のしおり</span>
+  <span class="ttl">鋸南ドライブ<br>海と珈琲の一日</span>
+  <span class="meta">2026.12.03 (木) ・ 千葉県 鋸南町・富津市<br>たいき &amp; ふうちゃん</span>
+  <span class="cdlabel">出発まで 12/3 8:00</span>
+  <span class="cd" id="coverCd"></span>
+  <span class="tap">TAP TO OPEN</span>
+</button>
+
+<div class="wrap">
+  <header class="hero">
+    <img class="banner" src="img/trio.png" alt="">
+    <div class="kicker">TRAVEL GUIDE ・ 旅のしおり</div>
+    <h1>鋸南ドライブ<br>海と珈琲の一日</h1>
+    <dl class="facts">
+      <dt>日付</dt><dd>2026年12月3日 (木)</dd>
+      <dt>場所</dt><dd>千葉県 鋸南町・富津市</dd>
+      <dt>メンバー</dt><dd>たいき・ふうちゃん</dd>
+      <dt>車</dt><dd>ニッポンレンタカー 目黒不動前 / スタンダード(禁煙車)<br>8:00 出発 ・ 22:00 返却</dd>
+    </dl>
+    <span class="spark" style="top:30px;left:2%" aria-hidden="true"></span><span class="spark" style="top:96px;right:2%;width:26px;height:26px" aria-hidden="true"></span>
+    <div class="countdown" aria-live="off">
+      <div class="cdlabel" id="stLabel">出発まで 12/3 8:00</div>
+      <div class="cd" id="hdrCd"></div>
+    </div>
+    <div class="quick">
+      <a class="chip" target="_blank" rel="noopener" href="https://www.google.com/search?q=%E9%8B%B8%E5%8D%97%E7%94%BA+%E5%A4%A9%E6%B0%97">天気</a>
+      <a class="chip" target="_blank" rel="noopener" href="https://roadway.yahoo.co.jp/">渋滞情報</a>
+      <a class="chip hot" href="tel:0470554180">お弁当の予約 0470-55-4180</a>
+    </div>
+  </header>
+
+  <h2 class="sec">当日の行程</h2>
+  <ol class="tl" id="timeline"></ol>
+  <div class="notice"><b>時間に余裕を。</b> 日本寺の最終入場は15:00。冬は日没が16:30頃と早いので、鋸山の時間を優先してください。</div>
+
+  <h2 class="sec">GUIDE</h2>
+  <nav class="tabs" role="tablist" aria-label="しおりの項目" id="tabs"></nav>
+
+  <!-- 行程マップ -->
+  <section class="panel" id="p-map" role="tabpanel" aria-labelledby="t-map">
+    <div class="panelhead"><h3>行程マップ</h3><img src="img/dance.png" alt=""></div>
+    <div class="btns" style="margin-top:0">
+      <a class="btn solid" id="navAll" target="_blank" rel="noopener" href="#">目黒不動前から全行程をナビ</a>
+      <a class="btn" id="navMeguro" target="_blank" rel="noopener" href="#">集合場所(レンタカー店)</a>
+    </div>
+    <div class="mapbox" style="margin-top:12px" id="mapbox"></div>
+    <p class="foot">地図の位置と線は概略です。実際の道順はナビで確認してください。</p>
+    <h4 class="grp">各スポットへナビ</h4>
+    <div class="btns" id="navEach"></div>
+  </section>
+
+  <!-- 車割り -->
+  <section class="panel" id="p-car" role="tabpanel" aria-labelledby="t-car" hidden>
+    <div class="panelhead wide"><h3>車割り・運転の分担</h3><img src="img/sleep.png" alt=""></div>
+    <div class="plain">
+      <b>1台目 レンタカー(スタンダード・禁煙車)</b>
+      <div class="field"><span class="k">出発</span><span>12/3 (木) 8:00</span></div>
+      <div class="field"><span class="k">集合場所</span><span>ニッポンレンタカー 目黒不動前</span></div>
+      <div class="field"><span class="k">往路の運転</span><select id="drv1" aria-label="往路の運転者"><option>たいき</option><option>ふうちゃん</option></select></div>
+      <div class="field"><span class="k">復路の運転</span><select id="drv2" aria-label="復路の運転者"><option>たいき</option><option>ふうちゃん</option></select></div>
+      <div class="field"><span class="k">同乗者</span><span id="pass">--</span></div>
+      <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8B%E3%83%83%E3%83%9D%E3%83%B3%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC%20%E7%9B%AE%E9%BB%92%E4%B8%8D%E5%8B%95%E5%89%8D">集合場所のマップ</a><a class="btn" href="tel:05017122651">店に電話 050-1712-2651</a></div>
+    </div>
+    <h4 class="grp">運転を代われる場所の目安</h4>
+    <div class="plain">海ほたるPA(往路の休憩)/ Cafe金次郎(午後)/ としまや弁当のあと(帰路の前)</div>
+    <p class="foot">返却 12/3 22:00。選んだ内容はこのブラウザに保存されます。</p>
+  </section>
+
+  <!-- 買い出し -->
+  <section class="panel" id="p-shop" role="tabpanel" aria-labelledby="t-shop" hidden>
+    <div class="panelhead"><h3>買い出し</h3><img src="img/cry.png" alt=""></div>
+    <details open>
+      <summary>買い出し候補</summary>
+      <div id="shopCands"></div>
+    </details>
+    <h4 class="grp">買うもの</h4>
+    <div class="progress" id="shopProgress"></div>
+    <ul class="check" id="shopList"></ul>
+    <button class="linkbtn" id="shopReset" type="button">チェックをすべて外す</button>
+    <h4 class="grp">ルート順</h4>
+    <div class="plain">1. 12:20頃 道の駅保田小学校(直売所で飲み物とお土産)<br>2. 16:00頃 としまや弁当 勝山店(チャーシュー弁当を受け取り)</div>
+  </section>
+
+  <!-- 費用 -->
+  <section class="panel" id="p-cost" role="tabpanel" aria-labelledby="t-cost" hidden>
+    <div class="panelhead"><h3>費用</h3><img src="img/stand.png" alt=""></div>
+    <h4 class="grp">駐車場代(普通車)</h4>
+    <div class="tablewrap"><table class="table"><tbody>
+      <tr><th>鋸山ロープウェー</th><td>500円</td></tr>
+      <tr><th>音楽と珈琲の店 岬</th><td>無料(10台)</td></tr>
+      <tr><th>なぶら</th><td>無料</td></tr>
+      <tr><th>源頼朝上陸地</th><td>無料(5台)</td></tr>
+      <tr><th>勝山海水浴場</th><td>無料(50台)</td></tr>
+    </tbody></table></div>
+    <h4 class="grp">現地利用料金</h4>
+    <div class="tablewrap"><table class="table"><thead><tr><th></th><td><b>大人</b></td><td><b>小人</b></td></tr></thead><tbody>
+      <tr><th>ロープウェー往復</th><td>1,200円※</td><td>600円</td></tr>
+      <tr><th>日本寺 拝観料</th><td>700円</td><td>400円</td></tr>
+    </tbody></table></div>
+    <p class="foot">※ロープウェーは1,400円との情報もあります。現地で確認してください。</p>
+    <h4 class="grp">費用の内訳(2人分)</h4>
+    <p class="foot" style="margin-top:0">タップでチェック。閉じても保存されます。金額は書き換えられます。</p>
+    <div class="tablewrap"><table class="table cost" id="costTable"><tbody></tbody></table></div>
+    <div class="sum"><div>合計 <b id="costTotal">0</b> 円</div><div>1人あたり <b id="costEach">0</b> 円</div></div>
+  </section>
+
+  <!-- 持ちもの -->
+  <section class="panel" id="p-pack" role="tabpanel" aria-labelledby="t-pack" hidden>
+    <div class="panelhead"><h3>持ちもの</h3><img src="img/cat.png" alt=""></div>
+    <div class="progress" id="packProgress"></div>
+    <div id="packGroups"></div>
+    <button class="linkbtn" id="packReset" type="button">チェックをすべて外す</button>
+    <p class="foot">タップでチェック。閉じても保存されます。</p>
+  </section>
+
+  <!-- 注意事項 -->
+  <section class="panel" id="p-note" role="tabpanel" aria-labelledby="t-note" hidden>
+    <div class="panelhead"><h3>注意事項</h3><img src="img/think.png" alt=""></div>
+    <div id="noteList"></div>
+  </section>
+
+  <!-- 施設情報 -->
+  <section class="panel" id="p-fac" role="tabpanel" aria-labelledby="t-fac" hidden>
+    <h3>施設情報</h3>
+    <div id="facList"></div>
+    <p class="foot">営業時間・料金は公開情報をもとにした目安です。出発前に各施設へ確認してください。</p>
+  </section>
+
+  <!-- 緊急・安全 -->
+  <section class="panel" id="p-safe" role="tabpanel" aria-labelledby="t-safe" hidden>
+    <div class="panelhead"><h3>緊急・安全</h3><img src="img/hug.png" alt=""></div>
+    <div class="btns" style="margin-top:0">
+      <a class="btn red solid" href="tel:119">119 消防・救急</a>
+      <a class="btn red solid" href="tel:110">110 警察</a>
+      <a class="btn red" href="tel:%237119">#7119 救急相談</a>
+    </div>
+    <p class="foot">電話が開かない場合は、番号を直接ダイヤルしてください。</p>
+    <h4 class="grp">119番で伝える所在地</h4>
+    <div class="plain">
+      <div class="field" style="grid-template-columns:auto 1fr"><span class="k">今いる場所</span><select id="whereSel" aria-label="今いる場所"></select></div>
+      <div class="addr" id="whereAddr">--</div>
+    </div>
+    <h4 class="grp">近くの病院</h4>
+    <div class="btns">
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%8B%B8%E5%8D%97%E7%94%BA%20%E7%97%85%E9%99%A2">鋸南町の病院</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AF%8C%E6%B4%A5%E5%B8%82%E9%87%91%E8%B0%B7%20%E7%97%85%E9%99%A2">金谷(富津市)の病院</a>
+    </div>
+    <h4 class="grp">安全のための約束</h4>
+    <div id="safeList"></div>
+  </section>
+
+  <div class="endcard"><img src="img/teeth.png" alt=""><p>ごはんのあとの歯みがきも<br>わすれずに。</p></div>
+  <p class="foot" style="margin-top:20px">営業時間・料金は公開情報をもとにした目安です。出発前に各店の最新情報を確認してください。</p>
+</div>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  function mapUrl(q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
+  function dirUrl(q) { return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(q); }
+  var BASE = "ニッポンレンタカー 目黒不動前";
+
+  /* ---------- timeline ---------- */
+  var stops = [
+    { t: "8:00", kind: "", title: "レンタカーを受け取って出発", place: "ニッポンレンタカー 目黒不動前", q: BASE, tel: "050-1712-2651",
+      notes: ["スタンダード(禁煙車)で予約済み", "手続きを含めて8:15頃の出発を想定", "免許証を忘れずに"] },
+    { t: "〜9:50", kind: "move", title: "千葉方面へ移動", place: "アクアライン経由(海ほたるで休憩できます)", q: "海ほたるPA",
+      notes: ["所要時間は目安です。出発前にGoogleマップで確認してください"] },
+    { t: "10:00", end: "10:40", kind: "", title: "音楽と珈琲の店 岬", place: "千葉県安房郡鋸南町元名1", q: "音楽と珈琲の店 岬 鋸南町元名1", tel: "0439-69-2109",
+      notes: ["10:00開店(夕方まで)、無料駐車場10台", "海に突き出た明鐘岬の先端。映画のモデルになったカフェ", "入口が分かりにくいという口コミがあります", "営業日は変わることがあります。要確認"] },
+    { t: "11:00", end: "11:50", kind: "", title: "なぶら(昼食)", place: "千葉県安房郡鋸南町勝山234", q: "なぶら 鋸南町勝山234", tel: "0470-55-1598",
+      notes: ["11:00〜15:00 (L.O. 14:30)、火・水が定休", "勝山漁協直営。名物はなぶら丼", "無料駐車場あり", "混雑時は入口の受付表に名前を書きます。開店直後の到着がおすすめ"] },
+    { t: "12:20", end: "13:30", kind: "", title: "Cafe金次郎(コーヒー)", place: "道の駅保田小学校内 / 鋸南町保田724", q: "道の駅保田小学校 Cafe金次郎", tel: "0470-29-7211",
+      notes: ["9:30〜17:30、水曜定休(木曜は営業)", "旧小学校をそのまま使った道の駅。直売所もあります"] },
+    { t: "14:00", end: "15:30", kind: "sun", title: "鋸山 ロープウェーと日本寺", place: "ロープウェー山麓駅 / 富津市金谷4052-1", q: "鋸山ロープウェー 富津市金谷4052-1", tel: "0439-69-2314",
+      notes: ["ロープウェー約4分。往復1,200円との情報(1,400円との情報もあり、現地で確認)", "日本寺の拝観は大人700円。最終入場15:00", "回るのは主要スポットだけ: 地獄のぞき、大仏(1.5時間前後)", "駐車場は500円", "風が強いと運休。冬期は早く閉まります"] },
+    { t: "16:00", kind: "", title: "としまや弁当 勝山店(チャーシュー弁当)", place: "千葉県安房郡鋸南町下佐久間173-1", q: "としまや弁当 勝山店", tel: "0470-55-4180",
+      notes: ["名物のチャーシュー弁当は860円(口コミ時点の価格)", "予約可。閉店時間は未確認なので、事前に電話してください"] },
+    { t: "16:20", end: "17:00", kind: "sun", title: "源頼朝上陸地で車内お弁当", place: "千葉県安房郡鋸南町竜島165-1", q: "源頼朝上陸地 鋸南町竜島165-1", tel: "0470-55-4061 (鋸南町歴史民俗資料館)",
+      notes: ["海のそばで、車内でチャーシュー弁当を食べます", "県指定の史跡。源頼朝の上陸碑があります", "無料駐車場は5台と少なめ。満車なら、近くの勝山海水浴場の駐車場(無料50台)へ", "日没は16:30頃が目安。海は眺めるだけにします"] },
+    { t: "17:00", kind: "move", title: "帰路へ", place: "目黒不動前へ", q: BASE,
+      notes: ["給油の条件はレンタカーの契約で確認", "返却は22:00まで"] },
+    { t: "19:00", kind: "", title: "目黒不動前に到着・返却", place: "ニッポンレンタカー 目黒不動前", q: BASE, tel: "050-1712-2651",
+      notes: ["19〜20時の帰宅が目安"] }
+  ];
+  var tl = $("#timeline");
+  stops.forEach(function (s) {
+    var li = document.createElement("li");
+    li.className = "stop " + s.kind;
+    var h = '<div class="time">' + s.t + (s.end ? "<small>〜" + s.end + "</small>" : "") + '</div><div class="dot"></div><div class="card">';
+    h += "<h4>" + s.title + "</h4>";
+    h += '<p class="sub">' + s.place + "</p>";
+    if (s.tel) h += '<div class="tel">電話 ' + s.tel + "</div>";
+    h += "<details><summary>詳細</summary><ul>" + s.notes.map(function (n) { return "<li>" + n + "</li>"; }).join("") + "</ul></details>";
+    h += '<div class="btns"><a class="btn" target="_blank" rel="noopener" href="' + mapUrl(s.q) + '">マップ</a><a class="btn" target="_blank" rel="noopener" href="' + dirUrl(s.q) + '">ルート</a></div>';
+    h += "</div>";
+    li.innerHTML = h;
+    tl.appendChild(li);
+  });
+
+  /* ---------- tabs ---------- */
+  var tabDefs = [["map", "行程マップ"], ["car", "車割り"], ["shop", "買い出し"], ["cost", "費用"], ["pack", "持ちもの"], ["note", "注意事項"], ["fac", "施設情報"], ["safe", "緊急・安全"]];
+  var tabsEl = $("#tabs");
+  tabDefs.forEach(function (d, i) {
+    var b = document.createElement("button");
+    b.className = "tab"; b.type = "button"; b.setAttribute("role", "tab");
+    b.id = "t-" + d[0]; b.setAttribute("aria-controls", "p-" + d[0]); b.dataset.tab = d[0];
+    b.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    b.textContent = d[1];
+    b.addEventListener("click", function () { show(d[0]); });
+    tabsEl.appendChild(b);
+  });
+  function show(name) {
+    tabDefs.forEach(function (d) {
+      var on = d[0] === name;
+      document.getElementById("t-" + d[0]).setAttribute("aria-selected", on ? "true" : "false");
+      document.getElementById("p-" + d[0]).hidden = !on;
+    });
+    store.set("shiori-tab2", name);
+  }
+  var lastTab = store.get("shiori-tab2", "map");
+  show(document.getElementById("p-" + lastTab) ? lastTab : "map");
+
+  /* ---------- 行程マップ ---------- */
+  var wp = ["音楽と珈琲の店 岬 鋸南町元名1", "なぶら 鋸南町勝山234", "道の駅保田小学校", "鋸山ロープウェー 富津市金谷4052-1", "としまや弁当 勝山店", "源頼朝上陸地 鋸南町竜島165-1"];
+  $("#navAll").href = "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(BASE) + "&destination=" + encodeURIComponent(BASE) + "&waypoints=" + encodeURIComponent(wp.join("|"));
+  $("#navMeguro").href = mapUrl(BASE);
+  var ne = $("#navEach");
+  [["岬", wp[0]], ["なぶら", wp[1]], ["Cafe金次郎", wp[2]], ["鋸山", wp[3]], ["としまや", wp[4]], ["頼朝上陸地", wp[5]]].forEach(function (x) {
+    var a = document.createElement("a");
+    a.className = "btn"; a.target = "_blank"; a.rel = "noopener"; a.href = dirUrl(x[1]); a.textContent = x[0] + "へナビ";
+    ne.appendChild(a);
+  });
+  $("#mapbox").innerHTML =
+    '<svg viewBox="0 0 320 400" role="img" aria-label="行程の概略図。北の目黒不動前から南の勝山まで、内房の海沿いに6か所を回ります">' +
+    '<path class="m-sea" d="M0 0 L62 0 C78 90 58 190 82 285 C92 330 96 370 100 400 L0 400 Z"/>' +
+    '<path class="m-coast" d="M62 0 C78 90 58 190 82 285 C92 330 96 370 100 400"/>' +
+    '<text class="m-sub" x="14" y="200">東京湾</text>' +
+    '<circle class="m-dot base" cx="230" cy="22" r="10"/><text class="m-num" x="230" y="22">発</text>' +
+    '<text class="m-lbl" x="170" y="50">目黒不動前</text><text class="m-sub" x="150" y="64">アクアライン経由</text>' +
+    '<path class="m-route" d="M230 32 L84 150 L128 270 L114 208 L122 104 L178 298 L102 318"/>' +
+    pt(84, 150, 1, "岬", "元名", "") + pt(128, 270, 2, "なぶら", "勝山", "") + pt(114, 208, 3, "Cafe金次郎", "保田", "") + pt(122, 104, 4, "鋸山", "金谷", "sun") + pt(178, 298, 5, "としまや", "下佐久間", "") + pt(102, 318, 6, "頼朝上陸地(お弁当)", "竜島", "sun") +
+    '<text class="m-sub" x="150" y="388">↓ 帰路は目黒不動前へ</text></svg>';
+  function pt(x, y, n, name, area, cls) {
+    return '<circle class="m-dot ' + cls + '" cx="' + x + '" cy="' + y + '" r="10"/><text class="m-num" x="' + x + '" y="' + y + '">' + n + "</text>" +
+      '<text class="m-lbl" x="' + (x + 15) + '" y="' + (y - 1) + '">' + name + '</text><text class="m-sub" x="' + (x + 15) + '" y="' + (y + 13) + '">' + area + "</text>";
+  }
+
+  /* ---------- 車割り ---------- */
+  var d1 = $("#drv1"), d2 = $("#drv2");
+  var drv = store.get("shiori-drv", { a: "たいき", b: "たいき" });
+  d1.value = drv.a; d2.value = drv.b;
+  function other(n) { return n === "たいき" ? "ふうちゃん" : "たいき"; }
+  function updPass() {
+    $("#pass").textContent = "往路 " + other(d1.value) + " / 復路 " + other(d2.value);
+    store.set("shiori-drv", { a: d1.value, b: d2.value });
+  }
+  d1.addEventListener("change", updPass); d2.addEventListener("change", updPass); updPass();
+
+  /* ---------- checklist helper ---------- */
+  function mkChecks(key, groups, mount, progressEl, resetBtn, ordered) {
+    var state = store.get(key, {});
+    var total = 0, boxes = [];
+    groups.forEach(function (g, gi) {
+      var wrap = mount;
+      if (g.name) { var h = document.createElement("h4"); h.className = "grp"; h.textContent = g.name; mount.appendChild(h); }
+      var ul = document.createElement("ul"); ul.className = "check";
+      g.items.forEach(function (text, ii) {
+        var id = key + "-" + gi + "-" + ii;
+        var li = document.createElement("li");
+        li.innerHTML = '<label for="' + id + '"><input type="checkbox" id="' + id + '"><span>' + text + "</span></label>";
+        var cb = li.querySelector("input");
+        cb.checked = !!state[id];
+        cb.addEventListener("change", function () { state[id] = cb.checked; store.set(key, state); prog(); });
+        boxes.push(cb); total++;
+        ul.appendChild(li);
+      });
+      mount.appendChild(ul);
+    });
+    function prog() {
+      var n = boxes.filter(function (b) { return b.checked; }).length;
+      progressEl.textContent = n + " / " + total + " 準備できました";
+    }
+    resetBtn.addEventListener("click", function () {
+      state = {}; store.set(key, state);
+      boxes.forEach(function (b) { b.checked = false; }); prog();
+    });
+    prog();
+  }
+
+  /* ---------- 買い出し ---------- */
+  var shops = [
+    { n: "としまや弁当 勝山店", d: "チャーシュー弁当(予約可)。16時過ぎの受け取りなので、閉店時間を電話で確認", tel: "0470-55-4180", q: "としまや弁当 勝山店" },
+    { n: "道の駅保田小学校(直売所)", d: "Cafe金次郎と同じ施設。直売所の営業時間は現地で確認", tel: "", q: "道の駅保田小学校" },
+    { n: "おどや 鋸南店", d: "なぶらの近くのスーパー。営業時間は未確認。飲み物やゴミ袋の買い足し用", tel: "", q: "おどや 鋸南店" }
+  ];
+  $("#shopCands").innerHTML = shops.map(function (s) {
+    return '<div class="plain"><b>' + s.n + "</b><br>" + s.d + (s.tel ? '<div class="tel">電話 ' + s.tel + "</div>" : "") +
+      '<div class="btns"><a class="btn" target="_blank" rel="noopener" href="' + mapUrl(s.q) + '">マップ</a>' + (s.tel ? '<a class="btn" href="tel:' + s.tel.replace(/-/g, "") + '">電話する</a>' : "") + "</div></div>";
+  }).join("");
+  mkChecks("shiori-shop", [{ name: "", items: ["チャーシュー弁当 2個(予約)", "飲み物(お茶・水)", "ウェットティッシュ・ゴミ袋(車内でお弁当)", "直売所でお土産(道の駅保田小学校)", "ロープウェーの乗車券(現地で購入)"] }],
+    $("#shopList"), $("#shopProgress"), $("#shopReset"));
+
+  /* ---------- 持ちもの ---------- */
+  mkChecks("shiori-pack2", [
+    { name: "ドライブで必要なもの", items: ["運転免許証(運転する人)", "レンタカーの予約メール(予約番号を確認)", "スマホと充電ケーブル、車載ホルダー", "モバイルバッテリー", "現金と小銭(駐車場や小さな店用)"] },
+    { name: "鋸山・日本寺", items: ["歩きやすい靴(階段が多い)", "防寒着(海辺と山頂は冷えます)", "カメラ(地獄のぞきの写真用)", "手袋・帽子"] },
+    { name: "お弁当・車内", items: ["ゴミ袋・ウェットティッシュ", "飲み物", "エコバッグ(直売所用)"] },
+    { name: "各自の持ちもの", items: ["財布・スマホ", "サングラス(夕方の海は眩しい)", "常備品・ハンカチ"] }
+  ], $("#packGroups"), $("#packProgress"), $("#packReset"));
+
+  /* ---------- 費用 ---------- */
+  var costs = [
+    { k: "rental", label: "レンタカー代", note: "予約内容で確認して入力", v: 0 },
+    { k: "gas", label: "ガソリン代", note: "給油して入力", v: 0 },
+    { k: "toll", label: "高速・アクアライン料金", note: "ETCの利用明細で入力", v: 0 },
+    { k: "ropeway", label: "ロープウェー往復", note: "1,200円×2", v: 2400 },
+    { k: "temple", label: "日本寺の拝観料", note: "700円×2", v: 1400 },
+    { k: "park", label: "鋸山の駐車場", note: "500円", v: 500 },
+    { k: "misaki", label: "岬のコーヒー", note: "700円前後×2", v: 1400 },
+    { k: "nabura", label: "なぶらの昼食", note: "1,600円前後×2", v: 3200 },
+    { k: "kinjiro", label: "Cafe金次郎", note: "仮の見積もり", v: 2000 },
+    { k: "bento", label: "チャーシュー弁当", note: "860円×2", v: 1720 }
+  ];
+  var cs = store.get("shiori-cost2", { v: {}, p: {} });
+  var tbody = $("#costTable tbody");
+  function yen(n) { return Math.round(n).toLocaleString("ja-JP"); }
+  function sumCost() {
+    var t = 0; costs.forEach(function (c) { t += Number(c.v) || 0; });
+    $("#costTotal").textContent = yen(t); $("#costEach").textContent = yen(t / 2);
+  }
+  costs.forEach(function (c) {
+    if (cs.v[c.k] !== undefined) c.v = cs.v[c.k];
+    var tr = document.createElement("tr");
+    if (cs.p[c.k]) tr.className = "paid";
+    tr.innerHTML = '<td><input type="checkbox" id="pd-' + c.k + '" aria-label="' + c.label + 'を支払い済みにする"' + (cs.p[c.k] ? " checked" : "") + '></td>' +
+      '<td><label for="pd-' + c.k + '">' + c.label + '</label><div class="note" style="font-size:12px;color:var(--muted)">' + c.note + '</div></td>' +
+      '<td><input id="cv-' + c.k + '" type="number" inputmode="numeric" min="0" step="10" value="' + c.v + '" aria-label="' + c.label + 'の金額"></td>';
+    tr.querySelector('input[type="checkbox"]').addEventListener("change", function (e) {
+      cs.p[c.k] = e.target.checked; tr.className = e.target.checked ? "paid" : ""; store.set("shiori-cost2", cs);
+    });
+    tr.querySelector('input[type="number"]').addEventListener("input", function (e) {
+      c.v = Number(e.target.value) || 0; cs.v[c.k] = c.v; store.set("shiori-cost2", cs); sumCost();
+    });
+    tbody.appendChild(tr);
+  });
+  sumCost();
+
+  /* ---------- 注意事項 ---------- */
+  var notes = [
+    ["P", "", "駐車場", "岬は10台、源頼朝上陸地は5台と少なめです。満車のときは時間をずらすか、近くの駐車場を探してください。"],
+    ["¥", "", "現金", "支払い方法は店によって違います。現金と小銭を用意しておくと安心です。"],
+    ["道", "", "帰りの渋滞", "夕方以降のアクアライン上りは混むことがあります。出発前に渋滞情報を確認してください。"],
+    ["服", "", "服装", "12月の海辺と山頂は冷えます。防寒着と歩きやすい靴で行ってください。"],
+    ["ゴ", "", "ゴミ", "車内でお弁当を食べます。ゴミ袋を用意して、持ち帰ってください。"],
+    ["天", "warn", "天候・強風", "風速15m以上でロープウェーが運休になることがあります。雨でも運行しますが、足元に注意してください。"],
+    ["時", "warn", "日没が早い", "日没は16:30頃が目安です。日本寺の最終入場は15:00。鋸山は14:00頃に出発して、暗くなる前に下山してください。"],
+    ["禁", "", "車内は禁煙", "レンタカーは禁煙車です。車内では吸わないでください。"],
+    ["海", "warn", "海辺の安全", "12月は遊泳できません。波打ち際に近づかず、散歩と景色だけにしてください。"],
+    ["営", "", "営業日の確認", "なぶらは火・水、Cafe金次郎は水が定休です(木曜は営業)。としまやは閉店時間が未確認なので、電話で確認してください。"]
+  ];
+  $("#noteList").innerHTML = notes.map(function (n) {
+    return '<div class="note-item"><div class="badge ' + n[1] + '" aria-hidden="true">' + n[0] + "</div><div><b>" + n[2] + "</b>" + n[3] + "</div></div>";
+  }).join("");
+
+  /* ---------- 施設情報 ---------- */
+  var facs = [
+    { n: "音楽と珈琲の店 岬", r: [["住所", "千葉県安房郡鋸南町元名1"], ["電話", "0439-69-2109"], ["営業時間", "10:00〜17:00頃(L.O. 16:30)。季節で夕方まで変動"], ["予約", "不可"], ["駐車場", "無料 10台"], ["アクセス", "浜金谷駅から徒歩約20分。車がおすすめ"], ["特徴", "海に突き出た岬の先端。ジャズが流れるカフェで、映画のモデルになりました"]], q: "音楽と珈琲の店 岬" },
+    { n: "なぶら", r: [["住所", "千葉県安房郡鋸南町勝山234"], ["電話", "0470-55-1598"], ["営業時間", "11:00〜15:00 (L.O. 14:30)"], ["定休日", "火・水・年末年始"], ["席", "50席。座敷あり。全面禁煙"], ["駐車場", "無料"], ["アクセス", "鋸南富山ICから車で約5分 / 安房勝山駅から徒歩約10分"], ["特徴", "勝山漁協直営。地魚料理となぶら丼"]], q: "なぶら 鋸南町勝山234" },
+    { n: "源頼朝上陸地", r: [["住所", "千葉県安房郡鋸南町竜島165-1"], ["電話", "0470-55-4061 (鋸南町歴史民俗資料館)"], ["駐車場", "無料 5台"], ["アクセス", "鋸南富山ICから車で約10分 / 安房勝山駅から徒歩約10分"], ["特徴", "県指定の史跡。上陸碑があります。夕方はここで車内お弁当"]], q: "源頼朝上陸地 鋸南町竜島165-1" },
+    { n: "Cafe金次郎(道の駅保田小学校)", r: [["住所", "千葉県安房郡鋸南町保田724"], ["電話", "0470-29-7211"], ["営業時間", "9:30〜17:30"], ["定休日", "水曜"], ["アクセス", "保田駅から徒歩約8分"]], q: "道の駅保田小学校 Cafe金次郎" },
+    { n: "鋸山ロープウェー", r: [["住所", "千葉県富津市金谷4052-1"], ["電話", "0439-69-2314"], ["運行", "冬期は9:00〜16:00との情報(要確認)。約15分間隔、所要約4分"], ["料金", "往復1,200円(1,400円との情報もあり)。小人は往復600円"], ["駐車場", "500円"], ["運休", "風速15m以上"]], q: "鋸山ロープウェー 富津市金谷4052-1" },
+    { n: "日本寺(鋸山)", r: [["住所", "千葉県安房郡鋸南町元名184-1"], ["電話", "0470-55-1103"], ["拝観時間", "9:00〜16:00 (最終入場15:00)"], ["拝観料", "大人700円 / 小人400円"], ["見どころ", "地獄のぞき、日本一の大仏、百尺観音、千五百羅漢"]], q: "日本寺 鋸山" },
+    { n: "としまや弁当 勝山店", r: [["住所", "千葉県安房郡鋸南町下佐久間173-1"], ["電話", "0470-55-4180"], ["営業時間", "要確認(平日6:40頃に営業していたという口コミあり)"], ["予約", "可"], ["名物", "チャーシュー弁当 860円(口コミ時点)"]], q: "としまや弁当 勝山店" },
+    { n: "勝山海水浴場", r: [["住所", "千葉県安房郡鋸南町竜島973"], ["電話", "0470-55-1560 (鋸南町地域振興課)"], ["駐車場", "無料 50台"], ["アクセス", "安房勝山駅から徒歩約10分"], ["注意", "海水浴シーズン以外は遊泳できません"], ["特徴", "源頼朝上陸の石碑があります。頼朝上陸地が満車のときの予備の駐車場"]], q: "勝山海水浴場 鋸南町竜島973" }
+  ];
+  var fl = $("#facList");
+  facs.forEach(function (f, i) {
+    var d = document.createElement("details");
+    d.className = "plain"; if (i === 0) d.open = true;
+    d.innerHTML = "<summary><b style=\"color:var(--ink);font-size:15px\">" + f.n + "</b></summary>" +
+      '<div class="tablewrap" style="margin-top:8px"><table class="table"><tbody>' + f.r.map(function (r) { return "<tr><th>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("") + "</tbody></table></div>" +
+      '<div class="btns"><a class="btn" target="_blank" rel="noopener" href="' + mapUrl(f.q) + '">Googleマップ</a><a class="btn" target="_blank" rel="noopener" href="' + dirUrl(f.q) + '">ここへナビ</a></div>';
+    fl.appendChild(d);
+  });
+
+  /* ---------- 緊急・安全 ---------- */
+  var where = [
+    ["音楽と珈琲の店 岬", "千葉県安房郡鋸南町元名1"], ["なぶら", "千葉県安房郡鋸南町勝山234"], ["源頼朝上陸地", "千葉県安房郡鋸南町竜島165-1"],
+    ["Cafe金次郎(道の駅保田小学校)", "千葉県安房郡鋸南町保田724"], ["鋸山ロープウェー山麓駅", "千葉県富津市金谷4052-1"], ["日本寺(鋸山)", "千葉県安房郡鋸南町元名184-1"],
+    ["としまや弁当 勝山店", "千葉県安房郡鋸南町下佐久間173-1"], ["勝山海水浴場", "千葉県安房郡鋸南町竜島973"]
+  ];
+  var ws = $("#whereSel");
+  where.forEach(function (w, i) { var o = document.createElement("option"); o.value = i; o.textContent = w[0]; ws.appendChild(o); });
+  ws.value = store.get("shiori-where", 4);
+  if (ws.value === "") ws.value = 4;
+  function updWhere() { var w = where[Number(ws.value)] || where[0]; $("#whereAddr").textContent = w[1] + " の " + w[0]; store.set("shiori-where", Number(ws.value)); }
+  ws.addEventListener("change", updWhere); updWhere();
+  var safe = [
+    "運転する人はお酒を飲みません。眠くなったら早めに休憩します。",
+    "地獄のぞきは足元が狭いです。順番を守り、無理に前へ出ません。",
+    "鋸山は15時までに入って、暗くなる前に下山します。",
+    "風が強いときは、ロープウェーや山頂へ行く判断を遅らせず、無理をしません。",
+    "海辺では波打ち際に近づかず、遊泳はしません。",
+    "寒さ対策をして、体が冷えたら車内で休みます。",
+    "はぐれたときは、集合場所を駐車場に決めて、連絡を取り合います。"
+  ];
+  $("#safeList").innerHTML = safe.map(function (s, i) {
+    return '<div class="note-item"><div class="badge" aria-hidden="true">' + (i + 1) + "</div><div>" + s + "</div></div>";
+  }).join("");
+
+  /* ---------- countdown ---------- */
+  var start = new Date("2026-12-03T08:00:00+09:00").getTime();
+  var end = new Date("2026-12-03T22:00:00+09:00").getTime();
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function parts(ms) {
+    var s = Math.max(0, Math.floor(ms / 1000));
+    return { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
+  }
+  function boxes(p) {
+    return [["DAYS", p.d], ["HRS", pad(p.h)], ["MIN", pad(p.m)], ["SEC", pad(p.s)]].map(function (x) {
+      return '<span class="cdbox"><b>' + x[1] + "</b><small>" + x[0] + "</small></span>";
+    }).join("");
+  }
+  function tick() {
+    var now = Date.now(), html;
+    if (now < start) { html = boxes(parts(start - now)); $("#stLabel").textContent = "出発まで 12/3 8:00"; }
+    else if (now < end) { html = boxes(parts(end - now)); $("#stLabel").textContent = "レンタカー返却まで 12/3 22:00"; }
+    else { html = '<span class="cdbox"><b>OK</b><small>おつかれさま</small></span>'; $("#stLabel").textContent = "旅は終わりました"; }
+    $("#hdrCd").innerHTML = html; $("#coverCd").innerHTML = html;
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---------- cover ---------- */
+  var cover = $("#cover");
+  cover.addEventListener("click", function () {
+    cover.classList.add("open");
+    setTimeout(function () { cover.style.display = "none"; }, 900);
+  });
+})();
+</script>
+</body>
+</html>
